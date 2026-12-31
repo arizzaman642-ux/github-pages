@@ -14,13 +14,11 @@
           }
         },
         "c2": {
-          "type": "chapter",
+          "type": "apart",
           "settings": {
-            "heading": "Held at the edges",
-            "text": "<p>Ribbed cuffs and hem hold the shape. Everything above them falls loose.</p>",
-            "angle": 172,
-            "side": "right",
-            "zoom": 120
+            "heading": "Taken apart",
+            "text": "<p>Hood, cord, sleeves, cuffs, pocket, hem. Every piece is cut wide, then gathered in at the ribs.</p>",
+            "angle": -6
           }
         },
         "c3": {
@@ -28,7 +26,7 @@
           "settings": {
             "heading": "Pick your finish",
             "text": "<p>Tap a colour, then drag the hoodie to see how it catches the light.</p>",
-            "angle": 372,
+            "angle": 346,
             "side": "left",
             "zoom": 112
           }
@@ -90,25 +88,25 @@
         "s1": {
           "type": "shot",
           "settings": {
-            "alt": "Man in a brown waxed jacket and jeans walking towards the camera"
+            "alt": "Cobalt hoodie worn with grey cargo trousers"
           }
         },
         "s2": {
           "type": "shot",
           "settings": {
-            "alt": "Side view of the brown waxed jacket in warm light"
+            "alt": "Black and silver zip jacket worn with pinstripe trousers"
           }
         },
         "s3": {
           "type": "shot",
           "settings": {
-            "alt": "Man sitting in a leather armchair in the brown jacket"
+            "alt": "White kurta with blue stitching worn with cobalt trousers"
           }
         },
         "s4": {
           "type": "shot",
           "settings": {
-            "alt": "Man in the brown jacket walking through a sunlit hall"
+            "alt": "Orange sweatshirt worn with a checked skirt"
           }
         }
       },

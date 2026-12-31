@@ -10,14 +10,14 @@ export async function loadGarment(url) {
 /* Unpacks the compact format written by garment_codec.py: triangles arrive as references to recent
    edges and points, and each new point is stored as its distance from where the last triangle predicts it. */
 export async function buildGeometry(d) {
-  if (d.v !== 2) throw new Error('Unknown garment format');
+  if (d.v !== 3) throw new Error('Unknown garment format');
   const packed = Uint8Array.from(atob(d.data), (c) => c.charCodeAt(0));
   const raw = new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
   let at = 0;
   const take = (n) => raw.subarray(at, at += n);
   const codes = take(d.t), exLo = take(d.e), exHi = take(d.e);
   const lo = [], hi = [];
-  for (let k = 0; k < 6; k++) { lo.push(take(d.n)); if (k < 3) hi.push(take(d.n)); }
+  for (let k = 0; k < 7; k++) { lo.push(take(d.n)); if (k < 3) hi.push(take(d.n)); }
 
   const q = new Int32Array(d.n * 3), pos = new Float32Array(d.n * 3), rib = new Int8Array(d.n * 2), ao = new Uint8Array(d.n);
   const index = new Uint16Array(d.t * 3);
@@ -64,7 +64,38 @@ export async function buildGeometry(d) {
   g.setIndex(new THREE.BufferAttribute(index, 1));
   g.computeVertexNormals();
   g.computeBoundingBox();
+  g.userData.piece = lo[6];
   return g;
+}
+
+/* Splits a garment into its sewn pieces. They share one set of points, so this costs almost no memory. */
+export const PIECES = ['body', 'hood', 'sleeveL', 'sleeveR', 'cuffL', 'cuffR', 'hem', 'pocket'];
+export function pieces(geometry, material) {
+  const idx = geometry.index.array, of = geometry.userData.piece, lists = PIECES.map(() => []);
+  for (let i = 0; i < idx.length; i += 3) {
+    const [a, b, c] = [idx[i], idx[i + 1], idx[i + 2]], k = of[b] === of[c] ? of[b] : of[a];
+    lists[k].push(a, b, c);
+    if (k === 7) lists[0].push(a, b, c); /* the body stays whole behind the pocket */
+  }
+  return Object.fromEntries(PIECES.map((name, k) => {
+    const g = new THREE.BufferGeometry();
+    for (const n in geometry.attributes) g.setAttribute(n, geometry.attributes[n]);
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array(lists[k]), 1));
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1.25, 0), 1);
+    return [name, new THREE.Mesh(g, material)];
+  }));
+}
+
+/* Metal wordmark that sits on the chest. */
+export function emblem(geometry, polygons, width) {
+  const p = geometry.attributes.position, y = 1.17, w = 0.175;
+  let z = 0;
+  for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i)) < w / 2 && Math.abs(p.getY(i) - y) < 0.02) z = Math.max(z, p.getZ(i));
+  const shapes = polygons.map((q) => new THREE.Shape(q.map(([a, b]) => new THREE.Vector2(a - width / 2, b - 0.5))));
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shapes, { depth: 0.16, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.03, bevelSegments: 2 }),
+    new THREE.MeshStandardMaterial({ color: 0xf2f3f6, metalness: 0.55, roughness: 0.28, emissive: 0x9fa6b5, emissiveIntensity: 0.35 }));
+  m.scale.setScalar(w / width); m.position.set(0, y, z - 0.004); m.rotation.x = -0.1;
+  return new THREE.Group().add(m);
 }
 
 /* Physical fabric with baked fold shading, knitted rib at cuffs and hem, and a dark interior. */

@@ -42,27 +42,35 @@ dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none;overscrol
 .menu [open] summary{font-stretch:140%}.menu details a{display:block;padding:11px 0;font-size:1.125rem;text-decoration:none}.menu__small{display:inline-block;margin-top:28px;padding:12px 0}
 @media(min-width:990px){.header__nav{display:flex}.header__burger{display:none!important}.header__account{display:grid!important}}
 
-/* 3D stage */
-.stage{position:relative;background:radial-gradient(90% 60% at 62% 38%,#2a2d35 0,var(--grey) 40%,var(--black) 78%) 0 0/100% 100svh no-repeat var(--black)}
-.stage__view{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(80% 60% at 60% 40%,#2b2e37 0,var(--grey) 42%,var(--black) 80%)}
-.stage__view canvas{position:relative;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}.stage.is-ready canvas{opacity:1}
+/* 3D stage: type behind, garment on a lit floor, blurred trims in front */
+.stage{position:relative;background:var(--black)}
+.stage__view{--g:16px;--tw:min(100vw - 32px,66svh);--top:78px;--type:calc(var(--tw)*.5752);--over:calc(var(--tw)*.098);position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(116deg,rgb(91 140 255/.3),transparent 38%),radial-gradient(75% 50% at 50% 40%,#262a35 0,#13141a 58%,var(--black) 100%)}
+.stage__view>*{position:absolute}
+.stage h1{top:var(--top);left:50%;translate:-50% 0;width:var(--tw);font-size:1px;line-height:.8;font-weight:900;letter-spacing:-.015em;font-stretch:100%;color:#eceef3;will-change:transform}
+.stage h1 .row{display:block;white-space:nowrap}.stage h1 .row span{display:block;width:max-content}
+.stage h1 .row--a span:first-child{font-size:calc(var(--tw)*.2165)}.stage h1 .row--a span:last-child{font-size:calc(var(--tw)*.2285)}.stage h1 .row--b span{font-size:calc(var(--tw)*.257)}
+.stage__view canvas{inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}.stage.is-ready canvas{opacity:1}
 /* the still sits exactly where the 3D hoodie will appear, so the swap is a quiet cross-fade */
-.stage__poster{position:absolute;left:50%;top:32.5%;height:min(55svh,113vw);width:auto;max-width:none;translate:-50% -50%;transition:opacity .5s .35s}.stage.is-ready .stage__poster{opacity:0}
+.stage__poster{left:50%;top:calc(var(--top) + var(--type) - var(--over));height:min(79svh - var(--top) - var(--type) + var(--over),112vw);width:auto;max-width:none;translate:-50% 0;transition:opacity .4s .3s}.stage.is-ready .stage__poster{opacity:0}
+.near{inset:0;pointer-events:none}.near img{position:absolute;width:clamp(120px,34vw,300px);height:auto}
+.near img:nth-child(1){left:-13vw;top:52%}.near img:nth-child(2){right:-7vw;top:37%;width:clamp(90px,24vw,190px)}.near img:nth-child(3){left:-6vw;top:31%;width:clamp(80px,21vw,170px)}.near img:nth-child(4){right:-15vw;top:62%}
+.tags{inset:0;pointer-events:none;opacity:0;transition:opacity .35s}.is-open .tags{opacity:1}.tags i,.tags b{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}.tags i{background:#c9cdd6}.tags b{font-weight:500;font-size:.9375rem;line-height:1.3}
 .stage__panels{position:relative;margin-top:-100svh;touch-action:pan-y}
-.stage__panel{min-height:125svh;display:flex;align-items:flex-end;padding:0 clamp(16px,4vw,56px) 19svh;pointer-events:none}.stage__panel>*{pointer-events:auto}
+.stage__panel{min-height:125svh;display:flex;align-items:flex-end;padding:0 clamp(16px,4vw,56px) 19svh;pointer-events:none}.stage__panel>*{pointer-events:auto}.stage__panel--apart{min-height:170svh;padding-bottom:42svh}
 .stage.is-ready .stage__panels{cursor:grab}.stage.is-drag .stage__panels{cursor:grabbing;user-select:none}
-.stage__hero{min-height:100svh;padding-bottom:28px;position:relative;background:linear-gradient(transparent 40%,rgb(8 8 8/.86) 72%)}
-.stage__copy{width:100%}
-.stage h1{font-size:clamp(2.6rem,16.1vw,5.6rem);line-height:.84;font-weight:900;letter-spacing:-.015em}
-.stage h1 span{display:block;width:max-content;font-stretch:calc(var(--w)*1%)}
-.stage__cta{margin-top:20px;display:grid;gap:18px}.stage__cta p{max-width:30ch;font-size:1.0625rem}.stage__cta .btn{flex:1 0 auto;padding-inline:16px}
+.stage__hero{min-height:100svh;padding-bottom:22px;position:relative}
+.stage__cta{width:100%;display:grid;gap:14px}.stage__cta p{max-width:32ch;font-size:1.0625rem}.stage__cta .btn{flex:1 0 auto;padding-inline:16px}
 .stage__scroll{display:none}
 .stage__note{max-width:26rem}.stage__note h2{font-size:clamp(2.4rem,6vw,4.75rem)}.stage__note p{margin-top:14px;font-size:1.125rem;max-width:32ch}
 .finishes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.finishes button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px 0 8px;background:rgb(8 8 8/.6);border:1.5px solid #6a6a6e}.finishes i{width:24px;height:24px;border-radius:50%;border:1px solid #8b8b90}.finishes [aria-pressed=true]{border-color:var(--white);background:var(--white);color:var(--black)}
-@media(max-width:989px){.stage__panel:not(.stage__hero){background:linear-gradient(transparent 46%,rgb(8 8 8/.88) 70%,transparent)}}
-@media(min-width:990px){.stage h1{font-size:clamp(5rem,min(8.6vw,17svh),10rem)}.stage__copy{display:grid;gap:30px}.stage__hero{padding-bottom:44px;background:none}.stage__cta{margin:0;grid-template-columns:auto auto;justify-content:start;align-items:center;gap:32px}.stage__cta .btn{flex:none}.stage__poster{left:72.5%;top:55%;height:78svh}
-.stage__panel:not(.stage__hero){align-items:center;padding-bottom:0}.stage__panel--right{justify-content:flex-end}
-.stage__scroll{position:absolute;right:clamp(16px,4vw,56px);bottom:52px;display:flex;align-items:center;gap:12px;font-size:.9375rem}.stage__scroll i{width:1.5px;height:52px;background:linear-gradient(var(--white) 50%,#555 50%) 0 0/100% 200%;animation:run 2.2s infinite}@keyframes run{from{background-position:0 100%}to{background-position:0 -100%}}}
+@media(max-width:989px){.stage__panel:not(.stage__hero,.stage__panel--apart){background:linear-gradient(transparent 46%,rgb(8 8 8/.88) 70%,transparent)}}
+@media(min-width:990px){.stage__view{--tw:min(100vw - 112px,152svh);--top:84px;--type:calc(var(--tw)*.2264);--over:calc(var(--tw)*.066)}
+.stage h1 .row--a{display:flex;justify-content:space-between}.stage h1 .row--a span:is(:first-child,:last-child){font-size:calc(var(--tw)*.1078)}.stage h1 .row--b{font-stretch:150%}.stage h1 .row--b span{font-size:calc(var(--tw)*.1735)}
+.stage__poster{height:calc(91svh - var(--top) - var(--type) + var(--over))}
+.near img:nth-child(1){left:3vw;top:50%}.near img:nth-child(2){right:16vw;top:46%}.near img:nth-child(3){left:21vw;top:40%}.near img:nth-child(4){right:-3vw;top:56%}
+.stage__hero{padding-bottom:44px}.stage__cta{display:flex;justify-content:space-between;align-items:flex-end}.stage__cta .btn{flex:none;padding-inline:26px}
+.stage__panel:not(.stage__hero){align-items:center;padding-bottom:0}.stage__panel--right{justify-content:flex-end}.tags b{font-size:1.0625rem}
+.stage__scroll{position:absolute;left:50%;translate:-50% 0;bottom:14px;display:flex;align-items:center;gap:10px;font-size:.875rem}.stage__scroll i{width:1.5px;height:26px;background:linear-gradient(var(--white) 50%,#555 50%) 0 0/100% 200%;animation:run 2.2s infinite}@keyframes run{from{background-position:0 100%}to{background-position:0 -100%}}}
 
 /* wishlist */
 .heart{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--white);color:var(--black);display:grid;place-items:center}.heart[aria-pressed=true]{background:var(--black);color:var(--white)}.heart[aria-pressed=true] path{fill:currentColor}
