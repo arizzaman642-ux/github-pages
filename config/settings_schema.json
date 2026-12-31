@@ -1,0 +1,76 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "ZELVIA",
+    "theme_version": "0.2.0",
+    "theme_author": "ZELVIA",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "black",
+        "label": "Deep black",
+        "default": "#080808"
+      },
+      {
+        "type": "color",
+        "id": "grey",
+        "label": "Dark grey",
+        "default": "#171717"
+      },
+      {
+        "type": "color",
+        "id": "silver",
+        "label": "Metallic silver",
+        "default": "#C0C0C0"
+      },
+      {
+        "type": "color",
+        "id": "white",
+        "label": "White",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "accent",
+        "label": "Electric blue",
+        "default": "#5B8CFF"
+      }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "smooth_scroll",
+        "label": "Smooth scrolling on desktop",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      }
+    ]
+  }
+]

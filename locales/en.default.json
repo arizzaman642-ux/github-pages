@@ -1,0 +1,26 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "cart": "Cart",
+    "menu": "Menu",
+    "search": "Search",
+    "close": "Close"
+  },
+  "product": {
+    "add": "Add to cart",
+    "sold_out": "Sold out",
+    "choose": "Choose options",
+    "sale": "Sale"
+  },
+  "cart": {
+    "empty": "Your cart is empty.",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal"
+  },
+  "wishlist": {
+    "title": "Saved",
+    "save": "Save",
+    "empty": "Nothing saved yet. Tap the heart on any piece to keep it here.",
+    "note": "Saved on this device only."
+  }
+}

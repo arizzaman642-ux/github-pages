@@ -1,0 +1,7 @@
+<dialog class="cart wish" id="wish" aria-label="{{ 'wishlist.title' | t }}">
+  <div class="cart__head"><h2>{{ 'wishlist.title' | t }}</h2><button class="close" type="button" data-close aria-label="{{ 'general.close' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <p class="wish__empty" data-wish-empty>{{ 'wishlist.empty' | t }}</p>
+  <div class="grid wish__list" data-wish-list></div>
+  <p class="fine wish__note">{{ 'wishlist.note' | t }}</p>
+</dialog>
+{% schema %}{"name":"Wishlist","settings":[]}{% endschema %}

@@ -1,0 +1,15 @@
+<section class="cats" aria-label="Shop by category">
+  {% for block in section.blocks %}
+    {%- assign c = block.settings.collection -%}
+    {%- assign img = block.settings.image | default: c.featured_image -%}
+    <a class="cat" href="{{ c.url | default: routes.collections_url }}" {{ block.shopify_attributes }}>
+      {% if img %}{{ img | image_url: width: 1400 | image_tag: widths: '400,700,1000,1400', sizes: '(min-width: 990px) 45vw, 50vw', loading: 'lazy', alt: '' }}{% endif %}
+      <h2>{{ block.settings.title | default: c.title }}</h2>
+    </a>
+  {% endfor %}
+</section>
+{% schema %}
+{"name":"Category panels","max_blocks":6,"blocks":[{"type":"category","name":"Category","settings":[
+ {"type":"text","id":"title","label":"Title"},{"type":"collection","id":"collection","label":"Collection"},{"type":"image_picker","id":"image","label":"Image","info":"Uses the collection image when empty"}]}],
+"presets":[{"name":"Category panels"}]}
+{% endschema %}

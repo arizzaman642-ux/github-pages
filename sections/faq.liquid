@@ -1,0 +1,9 @@
+<section class="faq"><div class="wrap">
+  <h2>{{ section.settings.title }}</h2>
+  <div>{% for block in section.blocks %}<details {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary>{{ block.settings.answer }}</details>{% endfor %}</div>
+</div></section>
+{% schema %}
+{"name":"Questions","settings":[{"type":"text","id":"title","label":"Heading","default":"Questions"}],
+"blocks":[{"type":"question","name":"Question","settings":[{"type":"text","id":"question","label":"Question"},{"type":"richtext","id":"answer","label":"Answer"}]}],
+"presets":[{"name":"Questions"}]}
+{% endschema %}

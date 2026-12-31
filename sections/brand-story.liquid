@@ -1,0 +1,24 @@
+<section class="story" data-story>
+  <div class="story__strip">
+    {% for block in section.blocks %}
+      <div class="story__shot" data-depth {{ block.shopify_attributes }}>
+        {% if block.settings.image %}{{ block.settings.image | image_url: width: 1200 | image_tag: widths: '400,700,1000,1200', sizes: '(min-width: 990px) 30vw, 50vw', loading: 'lazy' }}
+        {% else %}{% assign shot = 'zelvia-story-' | append: forloop.index | append: '.webp' %}{% if forloop.index <= 4 %}<img src="{{ shot | asset_url }}" alt="{{ block.settings.alt | escape }}" width="640" height="848" loading="lazy">{% endif %}{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="story__text wrap">
+    <h2><span data-stretch>{{ section.settings.line_1 }}</span> <span data-stretch>{{ section.settings.line_2 }}</span></h2>
+    <div class="story__cols">{{ section.settings.text }}
+      {% if section.settings.link != blank %}<a class="btn btn--dark" href="{{ section.settings.link }}">{{ section.settings.label }}</a>{% endif %}</div>
+  </div>
+</section>
+{% schema %}
+{"name":"Brand story","settings":[
+ {"type":"text","id":"line_1","label":"Headline line 1","default":"MORE THAN FASHION."},
+ {"type":"text","id":"line_2","label":"Headline line 2","default":"IT'S AN IDENTITY."},
+ {"type":"richtext","id":"text","label":"Text","default":"<p>We make clothes for the person you are turning into. Big shapes, quiet details and fabric with weight, for men, women and everyone who shops both.</p><p>Nothing here asks you to fit in. Wear it loose, layer it, make it yours.</p>"},
+ {"type":"text","id":"label","label":"Button","default":"Read our story"},{"type":"url","id":"link","label":"Button link"}],
+"max_blocks":6,"blocks":[{"type":"shot","name":"Campaign photo","settings":[{"type":"image_picker","id":"image","label":"Photo"},{"type":"text","id":"alt","label":"Describe the photo"}]}],
+"presets":[{"name":"Brand story","blocks":[{"type":"shot"},{"type":"shot"},{"type":"shot"},{"type":"shot"}]}]}
+{% endschema %}

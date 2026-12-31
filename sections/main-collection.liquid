@@ -1,0 +1,32 @@
+<section class="coll">
+  <header class="coll__head{% if collection.image %} coll__head--pic{% endif %}">
+    {% if collection.image %}{{ collection.image | image_url: width: 2200 | image_tag: widths: '700,1100,1600,2200', sizes: '100vw', loading: 'eager', alt: '' }}{% endif %}
+    <div class="wrap"><h1>{{ collection.title }}</h1>{{ collection.description }}</div>
+  </header>
+  {% paginate collection.products by section.settings.per_page %}
+  <div class="wrap">
+    <form class="tools" data-filters>
+      <details class="filters"><summary>Filter{% assign n = 0 %}{% for f in collection.filters %}{% assign n = n | plus: f.active_values.size %}{% endfor %}{% if n > 0 %} ({{ n }}){% endif %}</summary>
+        <div class="filters__in">
+          {% for filter in collection.filters %}
+            <fieldset><legend>{{ filter.label }}</legend>
+            {% case filter.type %}
+              {% when 'price_range' %}
+                <label>From <input type="number" name="{{ filter.min_value.param_name }}" min="0" {% if filter.min_value.value %}value="{{ filter.min_value.value | divided_by: 100 }}"{% endif %}></label>
+                <label>To <input type="number" name="{{ filter.max_value.param_name }}" min="0" placeholder="{{ filter.range_max | divided_by: 100 }}" {% if filter.max_value.value %}value="{{ filter.max_value.value | divided_by: 100 }}"{% endif %}></label>
+              {% else %}
+                {% for value in filter.values %}<label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}> {{ value.label }} ({{ value.count }})</label>{% endfor %}
+            {% endcase %}</fieldset>
+          {% endfor %}
+          <div class="btns"><button class="btn btn--blue">Show results</button><a class="btn btn--line" href="{{ collection.url }}">Clear all</a></div>
+        </div></details>
+      <p>{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
+      <label>Sort <select name="sort_by">{% assign sort = collection.sort_by | default: collection.default_sort_by %}{% for o in collection.sort_options %}<option value="{{ o.value }}"{% if o.value == sort %} selected{% endif %}>{{ o.name }}</option>{% endfor %}</select></label>
+      <noscript><button class="btn">Apply</button></noscript>
+    </form>
+    <div class="grid">{% for product in collection.products %}{% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}{% else %}<p>No products match. <a href="{{ collection.url }}">Clear the filters</a> to see everything here.</p>{% endfor %}</div>
+    {% render 'pages', paginate: paginate %}
+  </div>
+  {% endpaginate %}
+</section>
+{% schema %}{"name":"Collection","settings":[{"type":"range","id":"per_page","label":"Products per page","min":8,"max":48,"step":4,"default":24}]}{% endschema %}

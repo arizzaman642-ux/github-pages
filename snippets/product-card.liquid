@@ -1,0 +1,32 @@
+{%- doc -%}
+  One product in a grid or rail.
+  @param {product} product
+  @param {string} [sizes]
+{%- enddoc -%}
+{%- assign sizes = sizes | default: '(min-width: 990px) 25vw, 70vw' -%}
+<article class="card">
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 1000 | image_tag: widths: '300,500,700,1000', sizes: sizes, loading: 'lazy', alt: '' }}
+      {%- if product.images[1] -%}{{ product.images[1] | image_url: width: 1000 | image_tag: widths: '300,500,700,1000', sizes: sizes, loading: 'lazy', alt: '', class: 'card__alt' }}{%- endif -%}
+    {%- else -%}{{ 'product-1' | placeholder_svg_tag }}{%- endif -%}
+    {%- unless product.available -%}<span class="tag">{{ 'product.sold_out' | t }}</span>
+    {%- else -%}{%- if product.compare_at_price > product.price -%}<span class="tag tag--sale">{{ 'product.sale' | t }}</span>{%- endif -%}{%- endunless -%}
+  </a>
+  {% render 'heart', product: product %}
+  <div class="card__row">
+    <h3><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    <p class="price">{% if product.price_varies %}From {% endif %}{{ product.price | money }}{% if product.compare_at_price > product.price %} <s><span class="vh">Regular price </span>{{ product.compare_at_price | money }}</s>{% endif %}</p>
+  </div>
+  {%- for option in product.options_with_values -%}
+    {%- assign n = option.name | downcase -%}
+    {%- if n == 'color' or n == 'colour' -%}
+      <ul class="dots" aria-label="{{ option.name }}">{% for value in option.values %}{% assign named = value | handle %}<li style="--c:{{ value.swatch.color | default: named }}" title="{{ value }}"><span class="vh">{{ value }}</span></li>{% endfor %}</ul>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if product.available -%}
+    {%- if product.has_only_default_variant -%}
+      {% form 'product', product, data-add: '' %}<input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}"><button class="card__add">{{ 'product.add' | t }}</button>{% endform %}
+    {%- else -%}<a class="card__add" href="{{ product.url }}" aria-label="{{ 'product.choose' | t }}: {{ product.title | escape }}">{{ 'product.choose' | t }}</a>{%- endif -%}
+  {%- endif -%}
+</article>

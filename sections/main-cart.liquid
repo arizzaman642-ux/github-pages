@@ -1,0 +1,18 @@
+<section class="plain wrap" data-cart-page>
+  <h1>{{ 'general.cart' | t }}</h1>
+  {% if cart.item_count == 0 %}<p>{{ 'cart.empty' | t }}</p><p><a class="btn btn--blue" href="{{ routes.all_products_collection_url }}">Shop all products</a></p>
+  {% else %}
+  <form class="cartpage" action="{{ routes.cart_url }}" method="post">
+    <ul class="lines">{% for item in cart.items %}{% render 'cart-line', item: item, line: forloop.index %}{% endfor %}</ul>
+    <div class="cartpage__sum">
+      <label for="note">Order note</label><textarea id="note" name="note" rows="3">{{ cart.note }}</textarea>
+      {% for d in cart.cart_level_discount_applications %}<p class="sum"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></p>{% endfor %}
+      <p class="sum sum--big"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></p>
+      <p class="fine">Taxes, discount codes and shipping are worked out at checkout.</p>
+      <button class="btn btn--blue btn--wide" name="checkout">{{ 'cart.checkout' | t }}</button>
+      <button class="btn btn--line btn--wide" name="update">Update cart</button>
+      {% if additional_checkout_buttons %}{{ content_for_additional_checkout_buttons }}{% endif %}
+    </div>
+  </form>{% endif %}
+</section>
+{% schema %}{"name":"Cart","settings":[]}{% endschema %}

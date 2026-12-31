@@ -1,0 +1,47 @@
+{%- assign variant = product.selected_or_first_available_variant -%}
+<section class="pdp" data-product data-url="{{ product.url }}" data-section="{{ section.id }}">
+  <div class="pdp__media">
+    {% for media in product.media %}
+      <div class="pdp__item pdp__item--{{ media.media_type }}" id="media-{{ media.id }}">
+        {% case media.media_type %}
+          {% when 'image' %}{% if forloop.first %}{% assign l = 'eager' %}{% else %}{% assign l = 'lazy' %}{% endif %}{{ media | image_url: width: 1600 | image_tag: widths: '500,800,1200,1600', sizes: '(min-width: 990px) 58vw, 100vw', loading: l }}
+          {% when 'model' %}{{ media | model_viewer_tag: image_size: '1200x', reveal: 'interaction', toggleable: true }}
+          {% when 'video' %}{{ media | video_tag: controls: true, image_size: '1200x' }}
+          {% when 'external_video' %}{{ media | external_video_url | external_video_tag }}
+        {% endcase %}
+      </div>
+    {% else %}<div class="pdp__item">{{ 'product-1' | placeholder_svg_tag }}</div>{% endfor %}
+  </div>
+  <div class="pdp__info">
+    <div class="pdp__title"><h1>{{ product.title }}</h1>{% render 'heart', product: product %}</div>
+    <div data-live="price"><p class="price price--big">{{ variant.price | money }}{% if variant.compare_at_price > variant.price %} <s><span class="vh">Regular price </span>{{ variant.compare_at_price | money }}</s> <b class="off">{{ variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price }}% off</b>{% endif %}</p></div>
+    {% form 'product', product, id: 'product-form', data-add: '' %}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      {% unless product.has_only_default_variant %}
+        {% for option in product.options_with_values %}
+          <fieldset class="opts"><legend>{{ option.name }}: <span data-picked>{{ option.selected_value }}</span></legend>
+            {% for value in option.values %}
+              <label{% unless value.available %} class="is-out"{% endunless %}><input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"{% if value.selected %} checked{% endif %}><span>{% if value.swatch.color %}<i style="background:{{ value.swatch.color }}"></i>{% endif %}{{ value }}</span></label>
+            {% endfor %}</fieldset>
+        {% endfor %}
+      {% endunless %}
+      <div class="qty"><button type="button" data-step="-1" aria-label="Fewer">−</button><input type="number" name="quantity" value="1" min="1" aria-label="Quantity"><button type="button" data-step="1" aria-label="More">+</button></div>
+      <div data-live="buy">
+        <button class="btn btn--blue btn--wide" {% unless variant.available %}disabled{% endunless %}>{% if variant.available %}{{ 'product.add' | t }}{% else %}{{ 'product.sold_out' | t }}{% endif %}</button>
+        {% if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0 and variant.inventory_quantity <= section.settings.low_stock %}<p class="fine">Only {{ variant.inventory_quantity }} left in this size and colour.</p>{% endif %}
+        {% if variant.sku != blank %}<p class="fine">SKU {{ variant.sku }}</p>{% endif %}
+      </div>
+      {{ form | payment_button }}
+    {% endform %}
+    <div class="pdp__desc">{{ product.description }}</div>
+    {% assign facts = 'fabric,gsm,fit,care' | split: ',' %}
+    {% capture rows %}{% for f in facts %}{% assign v = product.metafields.custom[f] %}{% if v != blank %}<div><dt>{% if f == 'gsm' %}Fabric weight{% else %}{{ f | capitalize }}{% endif %}</dt><dd>{% if f == 'gsm' %}{{ v.value }} GSM{% else %}{{ v | metafield_tag }}{% endif %}</dd></div>{% endif %}{% endfor %}{% endcapture %}
+    {% if rows contains '<dt>' %}<dl class="facts">{{ rows }}</dl>{% endif %}
+    {% if product.metafields.custom.size_guide != blank %}<details><summary>Size guide</summary>{{ product.metafields.custom.size_guide | metafield_tag }}</details>{% endif %}
+    {% if shop.shipping_policy.body != blank %}<details><summary>Shipping</summary>{{ shop.shipping_policy.body }}</details>{% endif %}
+    {% if shop.refund_policy.body != blank %}<details><summary>Returns and exchanges</summary>{{ shop.refund_policy.body }}</details>{% endif %}
+  </div>
+  <script type="application/json" data-variants>[{% for v in product.variants %}{"id":{{ v.id }},"options":{{ v.options | json }},"media":{{ v.featured_media.id | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+</section>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}{"name":"Product","settings":[{"type":"range","id":"low_stock","label":"Show low stock at or below","min":0,"max":20,"step":1,"default":5}]}{% endschema %}

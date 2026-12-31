@@ -1,0 +1,19 @@
+{%- doc -%}
+  One line in the cart.
+  @param {line_item} item
+  @param {number} line
+{%- enddoc -%}
+<li class="line">
+  {% if item.image %}{{ item.image | image_url: width: 240 | image_tag: width: 96, height: 120, loading: 'lazy' }}{% endif %}
+  <div>
+    <a href="{{ item.url }}">{{ item.product.title }}</a>
+    {% unless item.product.has_only_default_variant %}<ul class="fine">{% for o in item.options_with_values %}<li>{{ o.name }}: {{ o.value }}</li>{% endfor %}</ul>{% endunless %}
+    {% for d in item.line_level_discount_allocations %}<p class="fine">{{ d.discount_application.title }} (−{{ d.amount | money }})</p>{% endfor %}
+    <div class="qty">
+      <button type="button" data-line="{{ line }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="One less {{ item.product.title | escape }}">−</button>
+      <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-line="{{ line }}" aria-label="Quantity of {{ item.product.title | escape }}">
+      <button type="button" data-line="{{ line }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="One more {{ item.product.title | escape }}">+</button>
+    </div>
+  </div>
+  <div class="line__end"><span>{{ item.final_line_price | money }}</span><a class="fine" href="{{ item.url_to_remove }}" data-line="{{ line }}" data-qty="0">Remove</a></div>
+</li>

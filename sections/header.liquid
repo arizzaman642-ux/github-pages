@@ -1,0 +1,45 @@
+<header class="header" data-header data-cart-count="{{ cart.item_count }}">
+  {% if section.settings.announcement != blank %}<p class="header__note">{{ section.settings.announcement }}</p>{% endif %}
+  <div class="header__bar">
+    <a class="header__logo" href="{{ routes.root_url }}">
+      {%- if section.settings.logo -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: loading: 'eager', class: 'logo', alt: shop.name }}
+      {%- else -%}{% render 'logo' %}{%- endif -%}
+    </a>
+    <nav class="header__nav" aria-label="Main">
+      {% for link in section.settings.menu.links %}
+        {% if link.links.size > 0 %}
+          <details class="drop" name="nav"><summary>{{ link.title }}</summary>
+            <div class="drop__panel">
+              <a href="{{ link.url }}">All {{ link.title }}</a>
+              {% for child in link.links %}<a href="{{ child.url }}">{{ child.title }}</a>{% endfor %}
+            </div></details>
+        {% else %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>{% endif %}
+      {% endfor %}
+    </nav>
+    <div class="header__tools">
+      <a href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a>
+      {% if shop.customer_accounts_enabled %}<a class="header__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.500 8 7"/></svg></a>{% endif %}
+      <button type="button" data-open="wish" aria-label="{{ 'wishlist.title' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.500 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.200-8.500 11.200-8.500 11.200Z"/></svg><b data-wish-count hidden>0</b></button>
+      <a href="{{ routes.cart_url }}" data-cart-open aria-label="{{ 'general.cart' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8a3.500 3.500 0 0 1 7 0"/></svg><b data-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</b></a>
+      <button class="header__burger" type="button" data-open="menu" aria-label="{{ 'general.menu' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog class="menu" id="menu" aria-label="{{ 'general.menu' | t }}">
+  <button class="close" type="button" data-close aria-label="{{ 'general.close' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <nav aria-label="Mobile">
+    {% for link in section.settings.menu.links %}
+      {% if link.links.size > 0 %}
+        <details name="mnav"><summary>{{ link.title }}</summary><a href="{{ link.url }}">All {{ link.title }}</a>{% for child in link.links %}<a href="{{ child.url }}">{{ child.title }}</a>{% endfor %}</details>
+      {% else %}<a class="menu__top" href="{{ link.url }}">{{ link.title }}</a>{% endif %}
+    {% endfor %}
+    {% if shop.customer_accounts_enabled %}<a class="menu__small" href="{{ routes.account_url }}">Account</a>{% endif %}
+  </nav>
+</dialog>
+{% schema %}
+{"name":"Header","settings":[
+ {"type":"image_picker","id":"logo","label":"Logo","info":"Leave empty to use the ZELVIA wordmark"},
+ {"type":"link_list","id":"menu","label":"Menu","default":"main-menu"},
+ {"type":"text","id":"announcement","label":"Announcement"}]}
+{% endschema %}

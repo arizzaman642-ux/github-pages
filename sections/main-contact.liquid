@@ -1,0 +1,10 @@
+<section class="plain wrap"><h1>{{ page.title }}</h1><div class="prose">{{ page.content }}</div>
+  {% form 'contact', class: 'fields' %}
+    {% if form.posted_successfully? %}<p role="status">Message sent. We will reply by email.</p>{% endif %}
+    {% if form.errors %}<div role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+    <label for="c-name">Name</label><input id="c-name" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+    <label for="c-email">Email address</label><input id="c-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+    <label for="c-body">Message</label><textarea id="c-body" name="contact[body]" rows="6" required>{{ form.body }}</textarea>
+    <button class="btn btn--blue">Send message</button>
+  {% endform %}</section>
+{% schema %}{"name":"Contact","settings":[]}{% endschema %}

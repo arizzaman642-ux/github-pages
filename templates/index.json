@@ -1,0 +1,171 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-3d",
+      "blocks": {
+        "c1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Cut oversized",
+            "text": "<p>Dropped shoulders and deep sleeves, so the fabric moves before you do.</p>",
+            "angle": -52,
+            "side": "left",
+            "zoom": 135
+          }
+        },
+        "c2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Held at the edges",
+            "text": "<p>Ribbed cuffs and hem hold the shape. Everything above them falls loose.</p>",
+            "angle": 172,
+            "side": "right",
+            "zoom": 120
+          }
+        },
+        "c3": {
+          "type": "finishes",
+          "settings": {
+            "heading": "Pick your finish",
+            "text": "<p>Tap a colour, then drag the hoodie to see how it catches the light.</p>",
+            "angle": 372,
+            "side": "left",
+            "zoom": 112
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {}
+    },
+    "new": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "New arrivals",
+        "limit": 8
+      }
+    },
+    "cats": {
+      "type": "category-panels",
+      "blocks": {
+        "men": {
+          "type": "category",
+          "settings": {
+            "title": "Men"
+          }
+        },
+        "women": {
+          "type": "category",
+          "settings": {
+            "title": "Women"
+          }
+        },
+        "unisex": {
+          "type": "category",
+          "settings": {
+            "title": "Unisex"
+          }
+        },
+        "acc": {
+          "type": "category",
+          "settings": {
+            "title": "Accessories"
+          }
+        }
+      },
+      "block_order": [
+        "men",
+        "women",
+        "unisex",
+        "acc"
+      ],
+      "settings": {}
+    },
+    "story": {
+      "type": "brand-story",
+      "blocks": {
+        "s1": {
+          "type": "shot",
+          "settings": {
+            "alt": "Man in a brown waxed jacket and jeans walking towards the camera"
+          }
+        },
+        "s2": {
+          "type": "shot",
+          "settings": {
+            "alt": "Side view of the brown waxed jacket in warm light"
+          }
+        },
+        "s3": {
+          "type": "shot",
+          "settings": {
+            "alt": "Man sitting in a leather armchair in the brown jacket"
+          }
+        },
+        "s4": {
+          "type": "shot",
+          "settings": {
+            "alt": "Man in the brown jacket walking through a sunlit hall"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {}
+    },
+    "best": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Best sellers",
+        "limit": 8
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q0": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find my size?",
+            "answer": "<p>Open the size guide on the product page and compare it with a piece you already wear.</p>"
+          }
+        },
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>Sign in to your account and open the order. The tracking link appears there once it ships.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange something?",
+            "answer": "<p>Yes, within the window set out in our return policy, linked at the foot of every page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q0",
+        "q1",
+        "q2"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "new",
+    "cats",
+    "story",
+    "best",
+    "faq"
+  ]
+}

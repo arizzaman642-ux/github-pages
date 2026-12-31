@@ -1,0 +1,63 @@
+{%- comment -%} Fetch the 3D files together instead of one after another. {%- endcomment -%}
+<link rel="modulepreload" fetchpriority="low" href="{{ 'three.module.min.js' | asset_url }}">
+<link rel="modulepreload" fetchpriority="low" href="{{ 'three.core.min.js' | asset_url | split: '?' | first }}">
+<link rel="modulepreload" fetchpriority="low" href="{{ 'zelvia-garment.js' | asset_url }}">
+<link rel="modulepreload" fetchpriority="low" href="{{ 'zelvia-wordmark.js' | asset_url }}">
+{% # theme-check-disable AssetPreload %}
+<link rel="preload" as="fetch" fetchpriority="low" href="{{ 'zelvia-hoodie.json' | asset_url }}" crossorigin="anonymous">
+{% # theme-check-enable AssetPreload %}
+<section class="stage" data-stage data-model="{{ 'zelvia-hoodie.json' | asset_url }}" data-accent="{{ settings.accent }}">
+  <div class="stage__view">
+    <canvas aria-hidden="true"></canvas>
+    <img class="stage__poster" src="{{ 'zelvia-poster.webp' | asset_url }}" alt="Oversized slate blue ZELVIA hoodie" width="740" height="900" fetchpriority="high">
+  </div>
+  <div class="stage__panels">
+    <div class="stage__panel stage__hero" data-panel data-angle="-14" data-side="hero" data-zoom="100">
+      <div class="stage__copy">
+        <h1 aria-label="{{ section.settings.line_1 }} {{ section.settings.line_2 }} {{ section.settings.line_3 }}">
+          <span aria-hidden="true" style="--w:62">{{ section.settings.line_1 }}</span>
+          <span aria-hidden="true" style="--w:100">{{ section.settings.line_2 }}</span>
+          <span aria-hidden="true" style="--w:150">{{ section.settings.line_3 }}</span>
+        </h1>
+        <div class="stage__cta">
+          <p>{{ section.settings.text }}</p>
+          <div class="btns">
+            <a class="btn btn--blue" href="{{ section.settings.link_1 | default: routes.collections_url }}">{{ section.settings.label_1 }}</a>
+            <a class="btn btn--line" href="{{ section.settings.link_2 | default: routes.all_products_collection_url }}">{{ section.settings.label_2 }}</a>
+          </div>
+        </div>
+      </div>
+      <span class="stage__scroll" aria-hidden="true"><i></i>Scroll</span>
+    </div>
+    {% for block in section.blocks %}
+      <div class="stage__panel stage__panel--{{ block.settings.side }}" data-panel data-angle="{{ block.settings.angle }}" data-side="{{ block.settings.side }}" data-zoom="{{ block.settings.zoom }}" {{ block.shopify_attributes }}>
+        <div class="stage__note">
+          <h2>{{ block.settings.heading }}</h2>
+          {{ block.settings.text }}
+          {% if block.type == 'finishes' %}
+            <div class="finishes" role="group" aria-label="Finish">
+              <button type="button" aria-pressed="true" data-finish="#3f4d61" data-fabric="cotton"><i style="background:#50617a"></i>Slate</button>
+              <button type="button" aria-pressed="false" data-finish="#432a17" data-fabric="waxed"><i style="background:#5a3d24"></i>Brown</button>
+              <button type="button" aria-pressed="false" data-finish="#6f9ccb" data-fabric="cotton"><i style="background:#8fb2d6"></i>Sky</button>
+              <button type="button" aria-pressed="false" data-finish="#b9bcc2" data-fabric="foil"><i style="background:{{ settings.silver }}"></i>Silver</button>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+<script type="module" src="{{ 'zelvia-hero.js' | asset_url }}"></script>
+{% schema %}
+{"name":"3D hero","tag":"div","limit":1,"settings":[
+ {"type":"text","id":"line_1","label":"Headline line 1","default":"FASHION"},
+ {"type":"text","id":"line_2","label":"Headline line 2","default":"BEYOND"},
+ {"type":"text","id":"line_3","label":"Headline line 3","default":"LIMITS."},
+ {"type":"textarea","id":"text","label":"Text","default":"Redefine your identity. Discover the future of fashion."},
+ {"type":"text","id":"label_1","label":"Button 1","default":"EXPLORE COLLECTION"},{"type":"url","id":"link_1","label":"Button 1 link"},
+ {"type":"text","id":"label_2","label":"Button 2","default":"SHOP NOW"},{"type":"url","id":"link_2","label":"Button 2 link"}],
+"max_blocks":5,"blocks":[
+ {"type":"chapter","name":"Chapter","settings":[{"type":"text","id":"heading","label":"Heading","default":"Heading"},{"type":"richtext","id":"text","label":"Text","default":"<p>Describe this view.</p>"},{"type":"number","id":"angle","label":"Garment angle in degrees","default":0},{"type":"select","id":"side","label":"Text side","default":"left","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"}]},{"type":"range","id":"zoom","label":"Zoom","min":80,"max":180,"step":1,"unit":"%","default":120}]},
+ {"type":"finishes","name":"Colour finishes","limit":1,"settings":[{"type":"text","id":"heading","label":"Heading","default":"Pick your finish"},{"type":"richtext","id":"text","label":"Text","default":"<p>Tap a colour.</p>"},{"type":"number","id":"angle","label":"Garment angle in degrees","default":360},{"type":"select","id":"side","label":"Text side","default":"left","options":[{"value":"left","label":"Left"},{"value":"right","label":"Right"}]},{"type":"range","id":"zoom","label":"Zoom","min":80,"max":180,"step":1,"unit":"%","default":112}]}],
+"presets":[{"name":"3D hero"}]}
+{% endschema %}
