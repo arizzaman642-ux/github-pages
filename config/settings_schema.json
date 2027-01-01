@@ -39,6 +39,12 @@
         "id": "accent",
         "label": "Electric blue",
         "default": "#5B8CFF"
+      },
+      {
+        "type": "color",
+        "id": "button",
+        "label": "Buttons",
+        "default": "#FF7A1F"
       }
     ]
   },

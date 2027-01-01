@@ -145,7 +145,7 @@ async function start(stage) {
   const want = { color: cloth.color.clone(), ...FINISHES[first?.dataset.fabric || 'cotton'] };
   stage.addEventListener('click', (e) => {
     const b = e.target.closest('[data-finish]'); if (!b) return;
-    stage.querySelectorAll('[data-finish]').forEach((o) => o.setAttribute('aria-pressed', o === b));
+    stage.querySelectorAll('[data-finish]').forEach((o) => o.setAttribute('aria-pressed', o.dataset.finish === b.dataset.finish));
     want.color.set(b.dataset.finish); Object.assign(want, FINISHES[b.dataset.fabric]); paint = true;
   });
 

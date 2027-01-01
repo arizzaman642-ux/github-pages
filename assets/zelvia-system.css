@@ -1,5 +1,5 @@
 /* ZELVIA design system. Loads after zelvia.css; remove its <link> to go back.
-   Colours: black 60, silver 30, blue 10 (things you press). White is for text only.
+   Colours: black 60, silver 30, --pop 10 (things you press). White is for text only.
    Fonts: Anybody, Instrument Sans. Text: 72 (40 on phones), 18, 14. Spacing: multiples of 8.
    Left out on purpose: the hero lettering, category names and mobile menu, which are fitted to their frames. */
 :root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;--s16:128px;
@@ -71,3 +71,25 @@ input:not([type=radio],[type=checkbox],[type=hidden]),textarea,select{min-height
 /* product photos lean towards the cursor (mouse only, set by zelvia.js) */
 .card__media{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--ease)}
 @media(prefers-reduced-motion:reduce){.btn:hover,.heart:hover,.card__media,.rail__nav button:hover,.header__tools>*:hover{transform:none}}
+
+/* colour pairs: --glow is the garment, --pop is its opposite on the colour wheel */
+@property --pop{syntax:'<color>';inherits:true;initial-value:#ff7a1f}
+@property --glow{syntax:'<color>';inherits:true;initial-value:#5b8cff}
+:root{--pop:var(--button,#ff7a1f);--glow:#5b8cff;transition:--pop .6s,--glow .6s}
+[data-pair=bone]{--pop:#5b8cff;--glow:#b8a682}
+[data-pair=ember]{--pop:#2cc4e8;--glow:#e2501f}
+[data-pair=silver]{--pop:#f0b429;--glow:#8f9bb3}
+.btn--blue{background:var(--pop)}.card__add,.off{color:var(--pop)}
+:focus-visible,.opts :focus-visible+span{outline-color:var(--pop)}
+.filters input[type=checkbox]{accent-color:var(--pop)}
+.stage h1 em{font-style:normal;color:var(--pop)}
+.stage__view{background:linear-gradient(116deg,color-mix(in srgb,var(--glow) 30%,transparent),transparent 38%),radial-gradient(75% 50% at 50% 40%,#262a35 0,#13141a 58%,var(--black) 100%)}
+@media(hover:hover){.rail__track>.rail__all:hover{background:var(--pop)}}
+.pairs{position:absolute;right:var(--s1);top:calc(78px + min(100vw - 32px,66svh)*.5752 + 8px);display:grid;width:48px}
+.pairs button{width:48px;height:48px;display:grid;place-items:center;background:none;border:0;padding:0}
+.pairs i{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 1.5px #85858a;transition:transform .25s var(--ease),box-shadow .2s}
+.pairs [aria-pressed=true] i{box-shadow:0 0 0 3px var(--black),0 0 0 5px var(--pop)}
+.pairs button:active i{transform:scale(.85)}@media(hover:hover){.pairs button:hover i{transform:scale(1.2)}}
+@media(min-width:990px){.pairs{right:var(--s6);top:auto;bottom:25svh}}
+.wave{position:fixed;z-index:60;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;border-radius:50%;border:12vmax solid var(--pop);pointer-events:none;animation:wave .8s cubic-bezier(.3,0,.3,1) forwards}
+@keyframes wave{from{transform:scale(0);opacity:.9}to{transform:scale(1.2);opacity:0}}

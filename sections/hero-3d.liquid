@@ -10,7 +10,7 @@
   <div class="stage__view">
     <h1 aria-label="{{ section.settings.line_1 }} {{ section.settings.line_2 }} {{ section.settings.line_3 }}">
       <span class="row row--a" aria-hidden="true"><span>{{ section.settings.line_1 }}</span> <span>{{ section.settings.line_2 }}</span></span>
-      <span class="row row--b" aria-hidden="true"><span>{{ section.settings.line_3 }}</span></span>
+      <span class="row row--b" aria-hidden="true"><span>{% assign end = section.settings.line_3 | slice: -1 %}{% if end == '.' %}{{ section.settings.line_3 | remove_last: '.' }}<em>.</em>{% else %}{{ section.settings.line_3 }}{% endif %}</span></span>
     </h1>
     <img class="stage__poster" src="{{ 'zelvia-poster.webp' | asset_url }}" alt="Oversized cobalt blue ZELVIA hoodie" width="740" height="900" fetchpriority="high">
     <canvas aria-hidden="true"></canvas>
@@ -33,6 +33,12 @@
   </div>
   <div class="stage__panels">
     <div class="stage__panel stage__hero" data-panel data-angle="-14" data-side="hero" data-zoom="100">
+      <div class="pairs" role="group" aria-label="Hoodie colour">
+        <button type="button" aria-pressed="true" aria-label="Cobalt" data-finish="#1c3bc4" data-fabric="cotton" data-pair="cobalt"><i style="background:#1c3bc4"></i></button>
+        <button type="button" aria-pressed="false" aria-label="Bone" data-finish="#d8d0c0" data-fabric="cotton" data-pair="bone"><i style="background:#e4ddcf"></i></button>
+        <button type="button" aria-pressed="false" aria-label="Ember" data-finish="#a8300f" data-fabric="cotton" data-pair="ember"><i style="background:#c8401c"></i></button>
+        <button type="button" aria-pressed="false" aria-label="Silver" data-finish="#b9bcc2" data-fabric="foil" data-pair="silver"><i style="background:{{ settings.silver }}"></i></button>
+      </div>
       <div class="stage__cta">
         <p>{{ section.settings.text }}</p>
         <div class="btns">
@@ -49,10 +55,10 @@
           {{ block.settings.text }}
           {% if block.type == 'finishes' %}
             <div class="finishes" role="group" aria-label="Finish">
-              <button type="button" aria-pressed="true" data-finish="#1c3bc4" data-fabric="cotton"><i style="background:#1c3bc4"></i>Cobalt</button>
-              <button type="button" aria-pressed="false" data-finish="#d8d0c0" data-fabric="cotton"><i style="background:#e4ddcf"></i>Bone</button>
-              <button type="button" aria-pressed="false" data-finish="#a8300f" data-fabric="cotton"><i style="background:#c8401c"></i>Ember</button>
-              <button type="button" aria-pressed="false" data-finish="#b9bcc2" data-fabric="foil"><i style="background:{{ settings.silver }}"></i>Silver</button>
+              <button type="button" aria-pressed="true" data-finish="#1c3bc4" data-fabric="cotton" data-pair="cobalt"><i style="background:#1c3bc4"></i>Cobalt</button>
+              <button type="button" aria-pressed="false" data-finish="#d8d0c0" data-fabric="cotton" data-pair="bone"><i style="background:#e4ddcf"></i>Bone</button>
+              <button type="button" aria-pressed="false" data-finish="#a8300f" data-fabric="cotton" data-pair="ember"><i style="background:#c8401c"></i>Ember</button>
+              <button type="button" aria-pressed="false" data-finish="#b9bcc2" data-fabric="foil" data-pair="silver"><i style="background:{{ settings.silver }}"></i>Silver</button>
             </div>
           {% endif %}
         </div>

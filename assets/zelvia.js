@@ -26,6 +26,21 @@
     $$('.header details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
   });
 
+  /* colour pairs: the shop takes the opposite of the chosen hoodie colour. Values live in zelvia-system.css */
+  const html = document.documentElement;
+  const pair = (name) => { html.dataset.pair = name; try { sessionStorage.setItem('zelvia-pair', name); } catch { /* lasts for this page only */ } };
+  if (!$('[data-stage]')) { try { const p = sessionStorage.getItem('zelvia-pair'); if (p) html.dataset.pair = p; } catch { /* default pair */ } }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-pair]');
+    if (!b || b.dataset.pair === (html.dataset.pair || 'cobalt')) return;
+    pair(b.dataset.pair);
+    if (calm) return;
+    const r = b.getBoundingClientRect(), ring = document.createElement('i');
+    ring.className = 'wave'; ring.style.left = `${r.left + r.width / 2}px`; ring.style.top = `${r.top + r.height / 2}px`;
+    ring.addEventListener('animationend', () => ring.remove());
+    document.body.append(ring);
+  });
+
   /* header hides going down, returns going up */
   const header = $('[data-header]');
   let last = 0;
