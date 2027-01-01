@@ -1,0 +1,73 @@
+/* ZELVIA design system. Loads after zelvia.css; remove its <link> to go back.
+   Colours: black 60, silver 30, blue 10 (things you press). White is for text only.
+   Fonts: Anybody, Instrument Sans. Text: 72 (40 on phones), 18, 14. Spacing: multiples of 8.
+   Left out on purpose: the hero lettering, category names and mobile menu, which are fitted to their frames. */
+:root{--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s6:48px;--s8:64px;--s12:96px;--s16:128px;
+  --head:40px;--body:18px;--label:14px;--band:var(--s8);--ease:cubic-bezier(.2,.8,.2,1)}
+@media(min-width:990px){:root{--head:72px;--band:var(--s16)}}
+
+/* type */
+body,input:not([type=radio],[type=checkbox],[type=hidden]),textarea,select{font-size:var(--body)}
+body{line-height:1.5}
+h2,.stage__note h2,.story h2,.cart__head h2,.rail h2{font-size:var(--head);line-height:1}
+h3,.stage__cta p,.stage__note p,.story__cols,.faq summary,.menu details a{font-size:var(--body)}
+.btn,.tag,.fine,.card__add,.tags b,.finishes button,.footer__base,.header__nav a,.header__nav summary,.footer__news label,.header__tools b,.stage__scroll{font-size:var(--label)}
+.header__tools b{font-size:12px}
+
+/* spacing */
+.wrap,.header__bar,.rail__track{padding-inline:var(--s2)}
+.rail__track{gap:var(--s2);scroll-padding-inline:var(--s2);padding-block:var(--s1)}
+.rail{padding-block:var(--band)}.rail__head{margin-bottom:var(--s3)}
+.btn{min-height:56px;padding:var(--s2) var(--s3)}.btns,.finishes{gap:var(--s1)}
+.stage__cta{gap:var(--s2)}.stage__hero{padding-bottom:var(--s3)}.stage__note p{margin-top:var(--s2)}.finishes{margin-top:var(--s3)}
+.finishes button{min-height:48px;padding:0 var(--s2) 0 var(--s1)}
+.heart{width:48px;height:48px;right:var(--s1);top:var(--s1)}
+.card__row{margin-top:var(--s2);gap:0 var(--s2)}.dots{gap:var(--s1);margin-top:var(--s1)}.card__add{margin-top:0;padding:var(--s2) 0}
+.tag{padding:var(--s1) var(--s2);line-height:16px}
+.cat h2{padding:var(--s2) var(--s2) var(--s3)}
+.story__text{padding-block:var(--band);gap:var(--s4)}.story__cols{gap:var(--s2)}
+.faq{padding-block:var(--band)}.faq .wrap{gap:var(--s4)}.faq summary{padding:var(--s3) 0}.faq details p{padding-bottom:var(--s3)}
+.footer{padding-top:var(--band)}.footer__top{gap:var(--s6) var(--s3)}.footer__news{gap:var(--s3);max-width:560px}.footer__news label,.footer h3{margin-bottom:var(--s1)}
+.footer li a{padding:var(--s1) 0}.footer__mark{margin-top:var(--s8)}.footer__base{padding-block:var(--s3)}
+input:not([type=radio],[type=checkbox],[type=hidden]),textarea,select{min-height:56px;padding:var(--s2)}
+@media(min-width:990px){
+  .wrap,.header__bar{padding-inline:var(--s6)}.rail__track{padding-inline:var(--s6);scroll-padding-inline:var(--s6);gap:var(--s3)}
+  .header__tools>*{width:48px}.rail__head{margin-bottom:var(--s6)}.stage__hero{padding-bottom:var(--s6)}.cat h2{padding:var(--s3) var(--s3) var(--s4)}
+  .story__text,.faq .wrap{gap:var(--s8)}.stage__note h2{font-stretch:85%}
+}
+@media(max-width:989px){
+  .header__bar{gap:var(--s2)}
+  /* 40px headings keep a fixed width on phones, so lines never re-break while you scroll */
+  h2:not(.cat h2),[data-stretch]{font-stretch:75%!important}.story h2 span{width:auto}
+}
+@media(max-width:600px){.rail__nav{display:none}}
+
+/* 60-30-10 */
+.story{background:var(--silver);color:var(--black)}
+.faq{background:var(--silver)}
+.tag,.tag--sale,.header__tools b{background:var(--silver);color:var(--black)}
+.rail__track>.rail__all{background:var(--grey);color:var(--silver)}
+.header__nav a:hover,.header__nav summary:hover,.header__nav [open]>summary,.footer a:hover,.rail__nav button:hover{color:var(--silver)}
+
+/* every control: hover, press, done */
+.btn,.card__add,.heart,.finishes button,.rail__nav button,.header__tools>*,.close,.rail__track>.rail__all{transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s,font-stretch .4s}
+.header__nav>a,.header__nav summary,.footer li a{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1.5px no-repeat;transition:background-size .3s var(--ease),color .2s}
+.footer li a{width:fit-content;background-position:0 calc(100% - 4px)}
+.faq summary::after{transition:rotate .3s var(--ease)}
+@media(hover:hover){
+  .btn:hover{transform:translateY(-2px)}.heart:hover{transform:scale(1.08)}
+  .finishes button:hover{border-color:var(--white)}.rail__nav button:hover,.header__tools>*:hover{transform:translateY(-2px)}
+  .rail__track>.rail__all:hover{background:var(--blue);color:var(--black)}
+  .header__nav summary:hover,.footer li a:hover{background-size:100% 1.5px}
+  .faq summary:hover::after{rotate:90deg}
+}
+.btn:active,.card__add:active,.finishes button:active,.rail__nav button:active,.header__tools>*:active,.close:active,.rail__track>.rail__all:active{transform:scale(.96);transition-duration:.06s}
+.heart:active{transform:scale(.88);transition-duration:.06s}
+.btn.is-done,.btn.is-done:hover{background:var(--white);color:var(--black)}.card__add.is-done{color:var(--white);text-decoration:none}
+.is-done::before{content:'';display:inline-block;width:7px;height:13px;margin:0 12px 2px 4px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;animation:tick .3s var(--ease)}
+@keyframes tick{from{scale:0}}
+.heart.is-pop svg{animation:pop .4s var(--ease)}@keyframes pop{40%{transform:scale(1.35)}}
+
+/* product photos lean towards the cursor (mouse only, set by zelvia.js) */
+.card__media{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--ease)}
+@media(prefers-reduced-motion:reduce){.btn:hover,.heart:hover,.card__media,.rail__nav button:hover,.header__tools>*:hover{transform:none}}

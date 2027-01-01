@@ -10,6 +10,13 @@
   let timer;
   const toast = (text) => { const t = $('#toast'); t.textContent = text; t.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => t.classList.remove('on'), 3500); };
   window.zelviaToast = toast;
+  /* success state: the button says what happened, then goes back */
+  const done = (btn, text) => {
+    if (btn.classList.contains('is-done')) return;
+    const was = btn.textContent; btn.textContent = text; btn.classList.add('is-done');
+    setTimeout(() => { btn.textContent = was; btn.classList.remove('is-done'); }, 1800);
+  };
+  window.zelviaDone = done;
   document.addEventListener('click', (e) => {
     const open = e.target.closest('[data-open]');
     if (open) document.getElementById(open.dataset.open).showModal();
@@ -47,6 +54,7 @@
     try {
       const f = new FormData(form);
       await cartCall('add', { items: [{ id: Number(f.get('id')), quantity: Number(f.get('quantity') || 1) }] });
+      done(btn, 'Added');
       $('#cart').showModal();
     } catch (err) { toast(err.message); } finally { btn.disabled = false; }
   });
@@ -87,9 +95,22 @@
     saved = on ? [h, ...saved] : saved.filter((x) => x !== h);
     try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* kept for this visit only */ }
     paintHearts();
+    if (on) { b.classList.add('is-pop'); setTimeout(() => b.classList.remove('is-pop'), 400); }
+    toast(on ? 'Saved' : 'Removed from saved');
     if ($('#wish').open) listWishes();
   });
   paintHearts();
+
+  /* product photos lean towards the cursor; phones and reduced motion keep a still photo */
+  if (desk.matches && !calm) $$('.rail .card').forEach((card) => {
+    const pic = $('.card__media', card);
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      pic.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 10}deg`);
+      pic.style.setProperty('--rx', `${Math.max(-5, (.5 - (e.clientY - r.top) / r.height) * 10)}deg`);
+    });
+    card.addEventListener('pointerleave', () => { pic.style.removeProperty('--rx'); pic.style.removeProperty('--ry'); });
+  });
 
   /* product options */
   const pdp = $('[data-product]');

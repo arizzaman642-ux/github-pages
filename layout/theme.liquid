@@ -20,6 +20,7 @@
     :root{--black:{{ settings.black }};--grey:{{ settings.grey }};--silver:{{ settings.silver }};--white:{{ settings.white }};--blue:{{ settings.accent }}}
   {% endstyle %}
   {{ 'zelvia.css' | asset_url | stylesheet_tag }}
+  {{ 'zelvia-system.css' | asset_url | stylesheet_tag }}
   <script type="importmap">{"imports":{"three":"{{ 'three.module.min.js' | asset_url }}","zelvia/garment":"{{ 'zelvia-garment.js' | asset_url }}","zelvia/wordmark":"{{ 'zelvia-wordmark.js' | asset_url }}"}}</script>
   <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
   <script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script>
