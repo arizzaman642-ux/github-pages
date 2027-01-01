@@ -1,0 +1,80 @@
+<section class="lead">
+  <div class="lead__pic">
+    {% if section.settings.image %}{{ section.settings.image | image_url: width: 2000 | image_tag: widths: '600,900,1300,2000', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
+    {% else %}<img src="{{ 'zelvia-lead.webp' | asset_url }}" alt="Man in a brown overshirt, grey tee and blue jeans" width="596" height="756" fetchpriority="high">{% endif %}
+  </div>
+  <div class="lead__text wrap">
+    <h1>{{ section.settings.line_1 }} {{ section.settings.line_2 }} {% assign end = section.settings.line_3 | slice: -1 %}{% if end == '.' %}{{ section.settings.line_3 | remove_last: '.' }}<em>.</em>{% else %}{{ section.settings.line_3 }}{% endif %}</h1>
+    <p>{{ section.settings.text }}</p>
+    <div class="btns">
+      <a class="btn btn--blue" href="{{ section.settings.link_1 | default: routes.collections_url }}">{{ section.settings.label_1 }}</a>
+      <a class="btn btn--line" href="{{ section.settings.link_2 | default: routes.all_products_collection_url }}">{{ section.settings.label_2 }}</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+ "name": "Photo hero",
+ "tag": "div",
+ "limit": 1,
+ "settings": [
+  {
+   "type": "image_picker",
+   "id": "image",
+   "label": "Photo",
+   "info": "Best: a tall photo, at least 1600 px wide, person in the middle"
+  },
+  {
+   "type": "text",
+   "id": "line_1",
+   "label": "Headline line 1",
+   "default": "FASHION"
+  },
+  {
+   "type": "text",
+   "id": "line_2",
+   "label": "Headline line 2",
+   "default": "BEYOND"
+  },
+  {
+   "type": "text",
+   "id": "line_3",
+   "label": "Headline line 3",
+   "default": "LIMITS."
+  },
+  {
+   "type": "textarea",
+   "id": "text",
+   "label": "Text",
+   "default": "Redefine your identity. Discover the future of fashion."
+  },
+  {
+   "type": "text",
+   "id": "label_1",
+   "label": "Button 1",
+   "default": "EXPLORE COLLECTION"
+  },
+  {
+   "type": "url",
+   "id": "link_1",
+   "label": "Button 1 link"
+  },
+  {
+   "type": "text",
+   "id": "label_2",
+   "label": "Button 2",
+   "default": "SHOP NOW"
+  },
+  {
+   "type": "url",
+   "id": "link_2",
+   "label": "Button 2 link"
+  }
+ ],
+ "presets": [
+  {
+   "name": "Photo hero"
+  }
+ ]
+}
+{% endschema %}

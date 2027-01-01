@@ -1,42 +1,7 @@
 {
   "sections": {
     "hero": {
-      "type": "hero-3d",
-      "blocks": {
-        "c1": {
-          "type": "chapter",
-          "settings": {
-            "heading": "Cut oversized",
-            "text": "<p>Dropped shoulders and deep sleeves, so the fabric moves before you do.</p>",
-            "angle": -52,
-            "side": "left",
-            "zoom": 135
-          }
-        },
-        "c2": {
-          "type": "apart",
-          "settings": {
-            "heading": "Taken apart",
-            "text": "<p>Hood, cord, sleeves, cuffs, pocket, hem. Every piece is cut wide, then gathered in at the ribs.</p>",
-            "angle": -6
-          }
-        },
-        "c3": {
-          "type": "finishes",
-          "settings": {
-            "heading": "Pick your finish",
-            "text": "<p>Tap a colour, then drag the hoodie to see how it catches the light.</p>",
-            "angle": 346,
-            "side": "left",
-            "zoom": 112
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3"
-      ],
+      "type": "hero-photo",
       "settings": {}
     },
     "new": {
@@ -88,33 +53,26 @@
         "s1": {
           "type": "shot",
           "settings": {
-            "alt": "Cobalt hoodie worn with grey cargo trousers"
+            "alt": "Man standing in a brown overshirt, grey tee and blue jeans"
           }
         },
         "s2": {
           "type": "shot",
           "settings": {
-            "alt": "Black and silver zip jacket worn with pinstripe trousers"
+            "alt": "Side view of a man in a brown overshirt"
           }
         },
         "s3": {
           "type": "shot",
           "settings": {
-            "alt": "White kurta with blue stitching worn with cobalt trousers"
-          }
-        },
-        "s4": {
-          "type": "shot",
-          "settings": {
-            "alt": "Orange sweatshirt worn with a checked skirt"
+            "alt": "Man sitting in a leather chair in a brown overshirt and blue jeans"
           }
         }
       },
       "block_order": [
         "s1",
         "s2",
-        "s3",
-        "s4"
+        "s3"
       ],
       "settings": {}
     },
