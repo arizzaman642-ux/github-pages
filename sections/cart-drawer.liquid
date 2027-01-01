@@ -1,7 +1,7 @@
 <dialog class="cart" id="cart" aria-label="{{ 'general.cart' | t }}" data-count="{{ cart.item_count }}">
   <div class="cart__head"><h2>{{ 'general.cart' | t }}</h2><button class="close" type="button" data-close aria-label="{{ 'general.close' | t }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
   {% if cart.item_count == 0 %}
-    <div class="cart__empty"><p>{{ 'cart.empty' | t }}</p><a class="btn btn--blue" href="{{ routes.all_products_collection_url }}">Shop all products</a></div>
+    <div class="cart__empty"><div class="figure" data-figure="basket" aria-hidden="true"></div><p>{{ 'cart.empty' | t }}</p><a class="btn btn--blue" href="{{ routes.all_products_collection_url }}">Shop all products</a></div>
   {% else %}
     <form class="cart__form" action="{{ routes.cart_url }}" method="post">
       <ul class="lines">

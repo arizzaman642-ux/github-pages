@@ -1,10 +1,18 @@
 /* ZELVIA storefront behaviour. Cart, variants and stock always come from Shopify. */
 (() => {
+  const figuresUrl = new URL(document.currentScript.dataset.figures, document.baseURI).href;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const desk = matchMedia('(min-width: 990px) and (pointer: fine)');
   const root = window.Shopify?.routes?.root || '/';
+
+  /* line figures for the empty cart and empty saved list, loaded the first time one is on screen */
+  const drawFigures = async () => {
+    const empty = $$('dialog[open] [data-figure]').filter((f) => !f.childElementCount && f.checkVisibility?.() !== false);
+    if (!empty.length) return;
+    try { const figures = await import(figuresUrl); empty.forEach((f) => { if (!f.childElementCount) figures[f.dataset.figure](f, { theme: 'light', intensity: .7 }); }); } catch { /* the message below still shows */ }
+  };
 
   /* messages and dialogs */
   let timer;
@@ -19,10 +27,10 @@
   window.zelviaDone = done;
   document.addEventListener('click', (e) => {
     const open = e.target.closest('[data-open]');
-    if (open) document.getElementById(open.dataset.open).showModal();
+    if (open) { document.getElementById(open.dataset.open).showModal(); drawFigures(); }
     if (e.target.closest('[data-close]') || (/^(cart|wish)$/.test(e.target.id) && e.clientX < e.target.getBoundingClientRect().left)) e.target.closest('dialog').close();
     const cartLink = e.target.closest('[data-cart-open]');
-    if (cartLink && !$('[data-cart-page]')) { e.preventDefault(); $('#cart').showModal(); }
+    if (cartLink && !$('[data-cart-page]')) { e.preventDefault(); $('#cart').showModal(); drawFigures(); }
     $$('.header details[open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
   });
 
@@ -58,6 +66,7 @@
     const fresh = new DOMParser().parseFromString(data.sections['cart-drawer'], 'text/html').querySelector('#cart');
     const drawer = $('#cart');
     drawer.innerHTML = fresh.innerHTML;
+    drawFigures();
     $$('[data-count]:not(dialog)').forEach((b) => { b.textContent = fresh.dataset.count; b.hidden = fresh.dataset.count === '0'; });
   };
   document.addEventListener('submit', async (e) => {
@@ -88,7 +97,7 @@
   const paintHearts = () => {
     $$('[data-wish]').forEach((b) => b.setAttribute('aria-pressed', saved.includes(b.dataset.wish)));
     const n = $('[data-wish-count]'); n.textContent = saved.length; n.hidden = !saved.length;
-    $('[data-wish-empty]').hidden = saved.length > 0;
+    $('[data-wish-empty]').hidden = saved.length > 0; drawFigures();
   };
   const listWishes = async () => {
     const list = $('[data-wish-list]');

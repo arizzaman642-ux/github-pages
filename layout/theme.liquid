@@ -25,7 +25,7 @@
   <script src="{{ 'gsap.min.js' | asset_url }}" defer></script>
   <script src="{{ 'ScrollTrigger.min.js' | asset_url }}" defer></script>
   {% if settings.smooth_scroll %}<script src="{{ 'lenis.min.js' | asset_url }}" defer></script>{% endif %}
-  <script src="{{ 'zelvia.js' | asset_url }}" defer></script>
+  <script src="{{ 'zelvia.js' | asset_url }}" data-figures="{{ 'zelvia-figures.js' | asset_url }}" defer></script>
   {{ content_for_header }}
 </head>
 <body class="page-{{ request.page_type | handle }}">
