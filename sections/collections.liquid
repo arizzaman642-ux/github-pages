@@ -1,0 +1,33 @@
+<section class="index wrap" aria-labelledby="t-{{ section.id }}">
+  <h2 id="t-{{ section.id }}">{{ section.settings.title }}</h2>
+  <ul>{% assign shown = 0 %}{% for c in collections %}{% if c.handle == 'frontpage' or c.handle == 'all' or shown >= section.settings.limit %}{% continue %}{% endif %}{% assign shown = shown | plus: 1 %}{% assign pic = c.featured_image | default: c.products.first.featured_image %}
+    <li><a href="{{ c.url }}">{% if pic %}{{ pic | image_url: width: 400 | image_tag: widths: '200,400', sizes: '120px', loading: 'lazy', alt: '' }}{% else %}<img src="{{ 'draw-tee.svg' | asset_url }}" alt="" width="800" height="1000" loading="lazy">{% endif %}<b>{{ c.title }}</b><span>{{ c.products_count }} {% if c.products_count == 1 %}piece{% else %}pieces{% endif %}</span></a></li>
+  {% endfor %}</ul>
+</section>
+{% schema %}
+{
+ "name": "Collection index",
+ "settings": [
+  {
+   "type": "text",
+   "id": "title",
+   "label": "Heading",
+   "default": "Find your corner"
+  },
+  {
+   "type": "range",
+   "id": "limit",
+   "label": "Collections to show",
+   "min": 2,
+   "max": 8,
+   "step": 1,
+   "default": 5
+  }
+ ],
+ "presets": [
+  {
+   "name": "Collection index"
+  }
+ ]
+}
+{% endschema %}

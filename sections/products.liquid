@@ -1,0 +1,38 @@
+{%- assign list = section.settings.collection.products | default: collections.all.products -%}
+<section class="range wrap" aria-labelledby="t-{{ section.id }}">
+  <div class="range__head"><h2 id="t-{{ section.id }}">{{ section.settings.title }}</h2><a class="link" href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}">View all</a></div>
+  <div class="grid">{% for product in list limit: section.settings.limit %}{% render 'product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}{% else %}
+    {% assign demo = 'shirt,trouser,jacket,kurta' | split: ',' %}{% for d in demo %}{% assign file = 'draw-' | append: d | append: '.svg' %}<article class="card"><div class="card__media"><img src="{{ file | asset_url }}" alt="" width="800" height="1000" loading="lazy"></div><div class="card__row"><h3>Your product</h3></div></article>{% endfor %}{% endfor %}</div>
+</section>
+{% schema %}
+{
+ "name": "Products",
+ "settings": [
+  {
+   "type": "text",
+   "id": "title",
+   "label": "Heading",
+   "default": "New in"
+  },
+  {
+   "type": "collection",
+   "id": "collection",
+   "label": "Collection"
+  },
+  {
+   "type": "range",
+   "id": "limit",
+   "label": "Products to show",
+   "min": 4,
+   "max": 12,
+   "step": 4,
+   "default": 8
+  }
+ ],
+ "presets": [
+  {
+   "name": "Products"
+  }
+ ]
+}
+{% endschema %}

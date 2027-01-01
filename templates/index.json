@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "new": {
+      "type": "products",
+      "settings": {
+        "title": "New in",
+        "limit": 8
+      }
+    },
+    "index": {
+      "type": "collections",
+      "settings": {}
+    },
+    "spot": {
+      "type": "spotlight",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "new",
+    "index",
+    "spot"
+  ]
+}

@@ -1,0 +1,34 @@
+{%- assign product = section.settings.product | default: collections.all.products[1] | default: collections.all.products.first -%}
+{% if product %}<section class="spot">
+  <a class="spot__pic" href="{{ product.url }}" tabindex="-1" aria-hidden="true">{% if product.featured_image %}{{ product.featured_image | image_url: width: 1600 | image_tag: widths: '500,800,1200,1600', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'lazy', alt: '' }}{% else %}<img src="{{ 'draw-jacket.svg' | asset_url }}" alt="" width="800" height="1000" loading="lazy">{% endif %}</a>
+  <div class="spot__text">
+    <h2>{{ product.title }}</h2>
+    <p class="price price--big">{% if product.price_varies %}From {% endif %}{{ product.price | money }}</p>
+    {% if product.description != blank %}<p>{{ product.description | strip_html | truncatewords: 32 }}</p>{% endif %}
+    {% for option in product.options_with_values %}{% unless product.has_only_default_variant %}<p class="spot__opt"><span>{{ option.name }}</span>{% for value in option.values %}<i{% unless value.available %} class="is-out"{% endunless %}>{{ value }}</i>{% endfor %}</p>{% endunless %}{% endfor %}
+    <a class="btn btn--main" href="{{ product.url }}">{{ section.settings.label }}</a>
+  </div>
+</section>{% endif %}
+{% schema %}
+{
+ "name": "Product spotlight",
+ "settings": [
+  {
+   "type": "product",
+   "id": "product",
+   "label": "Product"
+  },
+  {
+   "type": "text",
+   "id": "label",
+   "label": "Button",
+   "default": "See this piece"
+  }
+ ],
+ "presets": [
+  {
+   "name": "Product spotlight"
+  }
+ ]
+}
+{% endschema %}

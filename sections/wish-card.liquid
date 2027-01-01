@@ -1,0 +1,3 @@
+{%- comment -%} Fetched per product by the wishlist: /products/handle?section_id=wish-card {%- endcomment -%}
+{% if product %}{% render 'product-card', product: product, sizes: '240px' %}{% endif %}
+{% schema %}{"name":"Wishlist card","settings":[]}{% endschema %}

@@ -1,0 +1,59 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Red Thread",
+    "theme_version": "1.0.0",
+    "theme_author": "Shop owner",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "paper",
+        "label": "Background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "ink",
+        "label": "Text and buttons",
+        "default": "#16181D"
+      },
+      {
+        "type": "color",
+        "id": "panel",
+        "label": "Photo background",
+        "default": "#EEEDEA"
+      },
+      {
+        "type": "color",
+        "id": "accent",
+        "label": "Thread (accent)",
+        "default": "#D9301A"
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      }
+    ]
+  }
+]
