@@ -93,3 +93,9 @@ input:not([type=radio],[type=checkbox],[type=hidden]),textarea,select{min-height
 @media(min-width:990px){.pairs{right:var(--s6);top:auto;bottom:25svh}}
 .wave{position:fixed;z-index:60;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;border-radius:50%;border:12vmax solid var(--pop);pointer-events:none;animation:wave .8s cubic-bezier(.3,0,.3,1) forwards}
 @keyframes wave{from{transform:scale(0);opacity:.9}to{transform:scale(1.2);opacity:0}}
+
+/* touch: nothing you tap is smaller than 44px */
+.header__logo{display:flex;align-items:center;min-height:48px}
+.footer li a{min-width:48px;min-height:48px;display:flex;align-items:center;padding:0;background-position:0 calc(100% - 8px)}
+.line__end .fine{display:flex;align-items:center;justify-content:flex-end;min-width:48px;min-height:48px;margin-bottom:-12px}
+.line div>a:first-child{display:flex;align-items:center;min-height:44px;margin-top:-8px}
